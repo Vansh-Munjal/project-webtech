@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Opulent Voyage — Travel Simulator</title>
+
+  <!-- Elegant fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,600&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Floating gilded loader (first impression) -->
+  <div id="loader" class="loader">
+    <div class="logo-ring">
+      <div class="crest">OV</div>
+    </div>
+  </div>
+
+  <!-- TOP NAV -->
+  <header class="topbar">
+    <div class="brand" onclick="gotoPage(1)">
+      <div class="crest-small">OV</div>
+      <div class="brand-text">
+        <div class="title">Opulent Voyage</div>
+        <div class="tag">Luxury Travel Simulation</div>
+      </div>
+    </div>
+
+    <nav class="navlinks">
+      <a href="#page2" data-goto="2">Destinations</a>
+      <a href="#page3" data-goto="3">Itinerary</a>
+      <a href="#page4" data-goto="4">Confirmation</a>
+    </nav>
+  </header>
+
+  <!-- SINGLE FILE PAGES (simulated multi-page) -->
+  <main class="container">
+
+    <!-- PAGE 1 : REGISTRATION (Hero with parallax) -->
+    <section id="page1" class="page active">
+      <div class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+          <h1 class="hero-title">Begin your curated odyssey</h1>
+          <p class="hero-sub">Register to unlock bespoke destinations and a premium booking simulator. No real transactions — college project demo.</p>
+
+          <form id="regForm" class="reg-form" novalidate>
+            <div class="form-row">
+              <label class="label">Full name</label>
+              <input id="name" type="text" placeholder="Ananya Rao" required>
+              <small class="hint">Use your real name for the simulated booking.</small>
+            </div>
+
+            <div class="form-row two">
+              <div>
+                <label class="label">Email</label>
+                <input id="email" type="email" placeholder="you@domain.com" required>
+              </div>
+              <div>
+                <label class="label">Phone</label>
+                <input id="phone" type="text" placeholder="10 digits" maxlength="10" required>
+              </div>
+            </div>
+
+            <div class="form-row two">
+              <div>
+                <label class="label">PIN Code</label>
+                <input id="pin" type="text" placeholder="6 digits" maxlength="6" required>
+              </div>
+              <div>
+                <label class="label">Preferred Class</label>
+                <select id="prefClass">
+                  <option>Economy</option>
+                  <option>Business</option>
+                  <option>First Class</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="cta">Create Account</button>
+              <button type="button" class="ghost" onclick="gotoPage(2)">Explore Destinations</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modal (gilded glass) -->
+    <div id="modal" class="modal" aria-hidden="true">
+      <div class="modal-panel" role="dialog" aria-modal="true">
+        <div class="modal-header">
+          <div class="crest-small">OV</div>
+          <h3 id="modalTitle">Notification</h3>
+        </div>
+        <div class="modal-body">
+          <p id="modalText"></p>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-gold" id="modalOk">Proceed</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- PAGE 2 : Travel Blog & Destination Showcase (single-page scroll) -->
+    <section id="page2" class="page">
+      <div class="page-inner">
+        <h2 class="section-title">Destinations — curated for the connoisseur</h2>
+
+        <aside class="dest-nav">
+          <a href="#p2-paris">Paris</a>
+          <a href="#p2-tokyo">Tokyo</a>
+          <a href="#p2-rome">Rome</a>
+          <a href="#p2-london">London</a>
+          <a href="#p2-dubai">Dubai</a>
+        </aside>
+
+        <div class="destinations">
+
+
+          <!-- destination card (parallax layers + 3D hover) -->
+          <article id="p2-paris" class="dest-card reveal">
+            <div class="img parallax" data-depth="0.2" style="background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1600&auto=format&fit=crop');"></div>
+            <div class="dest-info">
+              <h3>Paris — The Gilded City</h3>
+              <p>Indulge in private museum tours, Seine dinner cruises, and Michelin tasting menus. Think velvet evenings and golden lights.</p>
+              <div class="dest-meta">
+                <span>Suites starting at ₹18,000 / night (simulated)</span>
+                <button class="btn-ghost" onclick="scrollToItinerary('Paris')">Choose</button>
+              </div>
+            </div>
+          </article>
+
+          <article id="p2-tokyo" class="dest-card reveal">
+            <div class="img parallax" data-depth="0.18" style="background-image:url('https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=1600&auto=format&fit=crop');"></div>
+            <div class="dest-info">
+              <h3>Tokyo — Timeless Modernity</h3>
+              <p>Private tea ceremonies, night skyline helicopter rides, and bespoke tech-lux experiences for the modern traveler.</p>
+              <div class="dest-meta">
+                <span>Exclusive experiences from ₹12,500</span>
+                <button class="btn-ghost" onclick="scrollToItinerary('Tokyo')">Choose</button>
+              </div>
+            </div>
+          </article>
+
+          <article id="p2-rome" class="dest-card reveal">
+            <div class="img parallax" data-depth="0.14" style="background-image:url('https://images.unsplash.com/photo-1508057198894-247b23fe5ade?q=80&w=1600&auto=format&fit=crop');"></div>
+            <div class="dest-info">
+              <h3>Rome — Eternal Indulgence</h3>
+              <p>Candlelit dinners in private courtyards, Vatican after-hours tours, and artisan food trails through cobblestone streets.</p>
+              <div class="dest-meta">
+                <span>Heritage stays from ₹10,000</span>
+                <button class="btn-ghost" onclick="scrollToItinerary('Rome')">Choose</button>
+              </div>
+            </div>
+          </article>
+
+          <article id="p2-london" class="dest-card reveal">
+            <div class="img parallax" data-depth="0.16" style="background-image:url('https://www.londoneye.com/media/2c5khge3/london-eye-712a3275-licensed-indefinitely-ultra-sharp.jpg?format=webp&quality=80&width=480&height=480');"></div>
+            <div class="dest-info">
+              <h3>London — Regal Escapes</h3>
+              <p>Private capsule theatre nights, Thames yachts, and exclusive country manor weekends.</p>
+              <div class="dest-meta">
+                <span>From ₹11,200 per night</span>
+                <button class="btn-ghost" onclick="scrollToItinerary('London')">Choose</button>
+              </div>
+            </div>
+          </article>
+
+          <article id="p2-dubai" class="dest-card reveal">
+            <div class="img parallax" data-depth="0.20" style="background-image:url('https://mediaim.expedia.com/destination/9/cd8a3f3db7149b0ce36d052aea1182df.jpg');"></div>
+            <div class="dest-info">
+              <h3>Dubai — Modern Opulence</h3>
+              <p>Desert palaces, private island stays, and bespoke shopping experiences with personal stylists.</p>
+              <div class="dest-meta">
+                <span>Luxury packages from ₹22,000</span>
+                <button class="btn-ghost" onclick="scrollToItinerary('Dubai')">Choose</button>
+              </div>
+            </div>
+          </article>
+
+          <section id="page2" class="page">
+  <div class="page-inner">
+    <h2 class="section-title">Destinations — curated for the connoisseur</h2>
+
+    <aside class="dest-nav">
+      <a href="#p2-paris">Paris</a>
+      <a href="#p2-tokyo">Tokyo</a>
+      <a href="#p2-rome">Rome</a>
+      <a href="#p2-london">London</a>
+      <a href="#p2-dubai">Dubai</a>
+      <a href="#p2-maldives">Maldives</a>
+      <a href="#p2-newyork">New York</a>
+    </aside>
+
+    <div class="destinations">
+
+      <!-- PARIS -->
+      <article id="p2-paris" class="dest-card reveal">
+        <div class="img parallax" data-depth="0.20"
+          style="background-image:url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="dest-info">
+          <h3>Paris — The Gilded City</h3>
+          <p>Indulge in private museum tours, Seine dinner cruises, and Michelin tasting menus under golden lights.</p>
+          <div class="dest-meta">
+            <span>Suites starting at ₹18,000 / night</span>
+            <button class="btn-ghost" onclick="scrollToItinerary('Paris')">Choose</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- TOKYO -->
+      <article id="p2-tokyo" class="dest-card reveal">
+        <div class="img parallax" data-depth="0.18"
+          style="background-image:url('https://images.unsplash.com/photo-1549692520-acc6669e2f0c?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="dest-info">
+          <h3>Tokyo — Timeless Modernity</h3>
+          <p>Private tea ceremonies, skyline helicopters, and tech-lux escapes curated for modern travelers.</p>
+          <div class="dest-meta">
+            <span>Exclusive experiences from ₹12,500</span>
+            <button class="btn-ghost" onclick="scrollToItinerary('Tokyo')">Choose</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ROME -->
+      <article id="p2-rome" class="dest-card reveal">
+        <div class="img parallax" data-depth="0.14"
+          style="background-image:url('https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="dest-info">
+          <h3>Rome — Eternal Indulgence</h3>
+          <p>Private courtyards, Vatican after-hours access, and artisan cuisine trails.</p>
+          <div class="dest-meta">
+            <span>Heritage stays from ₹10,000</span>
+            <button class="btn-ghost" onclick="scrollToItinerary('Rome')">Choose</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- LONDON -->
+      <article id="p2-london" class="dest-card reveal">
+        <div class="img parallax" data-depth="0.16"
+          style="background-image:url('https://images.unsplash.com/photo-1528909514045-2fa4ac7a08ba?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="dest-info">
+          <h3>London — Regal Escapes</h3>
+          <p>Private theatre capsules, Thames yachts & countryside estate retreats.</p>
+          <div class="dest-meta">
+            <span>From ₹11,200 per night</span>
+            <button class="btn-ghost" onclick="scrollToItinerary('London')">Choose</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- DUBAI -->
+      <article id="p2-dubai" class="dest-card reveal">
+        <div class="img parallax" data-depth="0.20"
+          style="background-image:url('https://images.unsplash.com/photo-1501594907352-04cda38ebc29?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="dest-info">
+          <h3>Dubai — Modern Opulence</h3>
+          <p>Desert palaces, private island stays, and curated luxury shopping sprees.</p>
+          <div class="dest-meta">
+            <span>Luxury packages from ₹22,000</span>
+            <button class="btn-ghost" onclick="scrollToItinerary('Dubai')">Choose</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- MALDIVES -->
+      <article id="p2-maldives" class="dest-card reveal">
+        <div class="img parallax" data-depth="0.22"
+          style="background-image:url('https://images.unsplash.com/photo-1505739771246-e4605701a72c?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="dest-info">
+          <h3>Maldives — Ocean Serenity</h3>
+          <p>Private water villas, turquoise lagoons, and sunset cruises.</p>
+          <div class="dest-meta">
+            <span>Paradise stays from ₹20,000</span>
+            <button class="btn-ghost" onclick="scrollToItinerary('Maldives')">Choose</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- NEW YORK -->
+      <article id="p2-newyork" class="dest-card reveal">
+        <div class="img parallax" data-depth="0.21"
+          style="background-image:url('https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=80');"></div>
+        <div class="dest-info">
+          <h3>New York — Urban Luxury</h3>
+          <p>Skyline penthouses, private chauffeurs, and Michelin nightlife circuits.</p>
+          <div class="dest-meta">
+            <span>City luxury from ₹25,000</span>
+            <button class="btn-ghost" onclick="scrollToItinerary('New York')">Choose</button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="page-footer">
+      <button class="cta" onclick="gotoPage(3)">Proceed to Itinerary →</button>
+    </div>
+  </div>
+</section>
+
+
+        </div>
+
+        <div class="page-footer">
+          <button class="cta" onclick="gotoPage(3)">Proceed to Itinerary →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 : Trip Itinerary & Price Calculator -->
+    <section id="page3" class="page">
+      <div class="page-inner narrow">
+
+        <h2 class="section-title">Itinerary & Price Calculator</h2>
+
+        <div class="calc-grid reveal">
+          <div class="calc-panel">
+            <h4>Travel Options</h4>
+            <label class="fancy"><input type="radio" name="flight" value="5000" checked> Economy — ₹5,000</label>
+            <label class="fancy"><input type="radio" name="flight" value="12000"> Business — ₹12,000</label>
+            <label class="fancy"><input type="radio" name="flight" value="35000"> First Class — ₹35,000</label>
+          </div>
+
+          <div class="calc-panel">
+            <h4>Food Packages</h4>
+            <label class="fancy"><input type="checkbox" class="cost" value="800"> Local Food Tour — ₹800</label>
+            <label class="fancy"><input type="checkbox" class="cost" value="1500"> Gourmet Experience — ₹1,500</label>
+          </div>
+
+          <div class="calc-panel">
+            <h4>Activities</h4>
+            <label class="fancy"><input type="checkbox" class="cost" value="1500"> City Private Tour — ₹1,500</label>
+            <label class="fancy"><input type="checkbox" class="cost" value="6000"> Helicopter Skyline — ₹6,000</label>
+            <label class="fancy"><input type="checkbox" class="cost" value="8000"> Private Yacht — ₹8,000</label>
+          </div>
+
+          <div class="summary-panel">
+            <h4>Summary</h4>
+            <div class="summary-list">
+              <div>Destination: <span id="chosenDest">—</span></div>
+              <div>Class: <span id="chosenClass">Economy</span></div>
+              <div>Extras: <span id="chosenExtras">—</span></div>
+            </div>
+
+            <div class="price-wrap">
+              <div class="price-label">Total Price</div>
+              <div class="price-amount">₹ <span id="totalPrice">0</span></div>
+            </div>
+
+            <div class="calc-actions">
+              <button class="ghost" onclick="gotoPage(2)">Back</button>
+              <button class="cta" id="confirmBtn">Confirm Booking</button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE 4 : Confirmation / Thank You -->
+    <section id="page4" class="page">
+      <div class="thank-card reveal">
+        <div class="thank-top">
+          <h2>Booking Simulated</h2>
+          <p>Thank you for experiencing <b>Opulent Voyage</b>. A confirmation has been simulated for your records.</p>
+        </div>
+
+        <div class="trip-summary">
+          <div><strong>Name:</strong> <span id="finalName">—</span></div>
+          <div><strong>Destination:</strong> <span id="finalDest">—</span></div>
+          <div><strong>Total Paid (sim):</strong> ₹ <span id="finalPrice">0</span></div>
+        </div>
+
+        <div class="thank-actions">
+          <button class="btn-gold" onclick="gotoPage(1)">Start New Simulation</button>
+          <button class="ghost" onclick="gotoPage(2)">Explore More Destinations</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div>© Opulent Voyage — College Project Demo</div>
+    <div class="socials">
+      <span class="dot"></span>
+      <span class="dot"></span>
+      <span class="dot"></span>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+
+</body>
+</html>
